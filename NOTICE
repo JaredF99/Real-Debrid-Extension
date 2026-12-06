@@ -1,0 +1,17 @@
+Real-Debrid Chrome Extension
+Copyright 2014 Jonas Devlieghere
+Copyright 2026 Jared Fleischer
+
+This product is a derivative work based on the Real-Debrid Chrome Extension
+originally developed by Jonas Devlieghere (https://github.com/JDevlieghere/Real-Debrid)
+and licensed under the Apache License, Version 2.0.
+
+Modifications (2026, Jared Fleischer):
+
+- Updated Manifest V3 metadata and UI component scripts
+- Modernized popup and options user interface and styling
+- Updated extension branding and icons
+
+Disclaimer:
+This extension is an independent, unofficial project and is not made by,
+endorsed by, or affiliated with Real-Debrid.

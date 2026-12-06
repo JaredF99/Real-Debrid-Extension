@@ -1,0 +1,444 @@
+<!--
+  Copyright 2014 Jonas Devlieghere
+  Modified 2026 Jared Fleischer
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unofficial Real-Debrid Extension</title>
+    <link rel="icon" type="image/png" href="/icons/RDIcon-32.png" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/popup.css" />
+  </head>
+
+  <body>
+    <header class="popup-header" id="popupHeader">
+      <div class="popup-header-top">
+        <div class="popup-brand">
+          <button
+            type="button"
+            class="icon-btn"
+            id="backBtn"
+            title="Back"
+            style="display: none"
+          >
+            <svg
+              class="icon-svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <img src="/icons/RDlogo.png" alt="Real-Debrid" />
+        </div>
+        <div class="popup-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="search"
+            title="Search"
+            style="display: none"
+          >
+            <svg
+              class="icon-svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            title="Toggle theme"
+            aria-label="Toggle theme"
+          >
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="icon-btn" id="options" title="Settings">
+            <svg
+              class="icon-svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="tabs-bar" id="tabsBar" role="tablist">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          data-tab="download"
+          role="tab"
+          aria-selected="true"
+        >
+          Download
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="recent"
+          role="tab"
+          aria-selected="false"
+        >
+          Latest Downloads
+        </button>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Download Tab -->
+      <section class="tab-panel is-active" id="download" role="tabpanel">
+        <section class="login-required">
+          <button
+            type="button"
+            class="btn btn-primary download-cta downloadPage"
+          >
+            <svg
+              class="icon-svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Unrestrict current page</span>
+          </button>
+
+          <div class="divider">or paste a link</div>
+
+          <div class="url-row">
+            <div class="field-group">
+              <input
+                class="input-control"
+                type="text"
+                id="unrestrictUrl"
+                name="unrestrictUrl"
+                placeholder="https://..."
+              />
+              <span class="field-error">Please insert a valid URL</span>
+            </div>
+            <button type="button" class="btn btn-secondary unrestrictUrl">
+              Get
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Latest Downloads Tab -->
+      <section class="tab-panel" id="recent" role="tabpanel">
+        <div class="recentDownloads">
+          <section class="login-required">
+            <div class="search-wrapper search" style="display: none">
+              <svg
+                class="icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                class="input-control"
+                type="text"
+                id="searchBox"
+                placeholder="Search recent downloads..."
+              />
+              <span class="field-error">No matching results found.</span>
+            </div>
+            <div id="recentDownloadsList"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- In-Popup Settings View -->
+      <section class="tab-panel" id="settings" role="tabpanel">
+        <div class="settings-stack">
+          <!-- API -->
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <h3 class="settings-section-title">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
+                  ></path>
+                </svg>
+                <span>API Authentication</span>
+              </h3>
+              <a
+                href="https://real-debrid.com/apitoken"
+                class="btn btn-ghost"
+                style="padding: 4px 8px; font-size: 12px"
+                target="_blank"
+              >
+                <span>Get Token</span>
+                <svg
+                  class="icon-svg"
+                  style="width: 14px; height: 14px"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="apiKey">API Key</label>
+              <input
+                class="input-control"
+                type="password"
+                id="apiKey"
+                name="apiKey"
+                placeholder="Paste your Real-Debrid API token"
+              />
+            </div>
+          </div>
+
+          <!-- Downloads -->
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <h3 class="settings-section-title">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Downloads</span>
+              </h3>
+            </div>
+            <label
+              class="toggle-row"
+              id="bypassNativeDlLabel"
+              for="bypassNativeDl"
+            >
+              <span class="toggle-text">
+                <span class="toggle-title">Bypass Chrome Downloads API</span>
+                <span class="toggle-desc"
+                  >Open links in a background tab for third-party
+                  managers.</span
+                >
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="bypassNativeDl" />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Torrents -->
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <h3 class="settings-section-title">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"
+                  ></path>
+                  <polyline points="8 17 12 21 16 17"></polyline>
+                  <line x1="12" y1="12" x2="12" y2="21"></line>
+                </svg>
+                <span>Torrents</span>
+              </h3>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="splittingSize"
+                >Splitting size (GB)</label
+              >
+              <input
+                class="input-control"
+                type="number"
+                min="0"
+                step="any"
+                id="splittingSize"
+                placeholder="50"
+              />
+            </div>
+            <div class="field-group">
+              <span class="field-label">Default Hoster</span>
+              <div id="torrentHosters" class="hoster-list"></div>
+            </div>
+          </div>
+
+          <!-- Warnings -->
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <h3 class="settings-section-title">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Warnings</span>
+              </h3>
+            </div>
+            <div class="settings-row-2">
+              <div class="field-group">
+                <label class="field-label" for="warningPercentage"
+                  >Hoster usage (%)</label
+                >
+                <input
+                  class="input-control"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  id="warningPercentage"
+                  name="warningPercentage"
+                  placeholder="75"
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="warningDays"
+                  >Expiration (days)</label
+                >
+                <input
+                  class="input-control"
+                  type="number"
+                  min="0"
+                  step="any"
+                  id="warningDays"
+                  name="warningDays"
+                  placeholder="7"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Info -->
+          <div class="settings-section">
+            <div class="settings-section-header">
+              <h3 class="settings-section-title">
+                <svg
+                  class="icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Account Info</span>
+              </h3>
+            </div>
+            <section class="login-required accountInfo">
+              <div class="account-layout">
+                <div id="avatar"></div>
+                <div class="account-details">
+                  <div class="account-item">
+                    <span class="key">Username</span>
+                    <span class="value" id="username">—</span>
+                  </div>
+                  <div class="account-item">
+                    <span class="key">E-mail</span>
+                    <span class="value" id="email">—</span>
+                  </div>
+                  <div class="account-item">
+                    <span class="key">Points</span>
+                    <span class="value" id="points">—</span>
+                  </div>
+                  <div class="account-item">
+                    <span class="key">Expiration</span>
+                    <span class="value" id="expiration">—</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      Unofficial extension — not made by or affiliated with Real-Debrid.
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-text"></span>
+    </div>
+
+    <script type="text/javascript" src="/libs/js/jquery.min.js"></script>
+    <script type="text/javascript" src="/libs/js/moment.min.js"></script>
+    <script type="text/javascript" src="/js/functions.js"></script>
+    <script type="text/javascript" src="/js/popup.js"></script>
+  </body>
+</html>
